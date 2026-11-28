@@ -1042,7 +1042,18 @@ function showPage() {
 
 }
 
-// Contact Form Functionality - PythonAnywhere Backend
+showPage();
+const contactPage = document.getElementById("contactPage");
+
+if (contactPage) {
+    contactPage.classList.remove("active");
+}
+
+if (selectedPage === "contact") {
+    contactPage.classList.add("active");
+}
+
+// Contact Form Functionality - Python Backend
 
 const contactForm = document.getElementById("contactForm");
 
@@ -1051,28 +1062,24 @@ if (contactForm) {
         event.preventDefault();
 
         const inputs = contactForm.querySelectorAll("input");
-
         const name = inputs[0].value.trim();
         const email = inputs[1].value.trim();
         const subject = inputs[2].value.trim();
         const message = contactForm.querySelector("textarea").value.trim();
 
         try {
-            const response = await fetch(
-                "https://Shafqat786.pythonanywhere.com/api/contact",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        name: name,
-                        email: email,
-                        subject: subject,
-                        message: message
-                    })
-                }
-            );
+            const response = await fetch("https://Shafqat786.pythonanywhere.com/api/contact", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    subject: subject,
+                    message: message
+                })
+            });
 
             const result = await response.json();
 
@@ -1084,8 +1091,9 @@ if (contactForm) {
             }
 
         } catch (error) {
-            alert("Backend se connection nahi ho saka. Please dobara try karein.");
+            alert("Backend se connection nahi ho saka. Please check karein ke Python server running hai.");
             console.error("Error:", error);
         }
     });
 }
+
