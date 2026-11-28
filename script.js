@@ -1043,57 +1043,23 @@ function showPage() {
 }
 
 showPage();
+
 const contactPage = document.getElementById("contactPage");
 
-if (contactPage) {
+if (selectedPage === "contact") {
+
+    aboutPage.classList.remove("active");
+    faqPage.classList.remove("active");
+
+    heroSection.style.display = "none";
+    statsSection.style.display = "none";
+    categoriesSection.style.display = "none";
+    guideSection.style.display = "none";
+
+    contactPage.classList.add("active");
+
+    document.title = "Contact Us - TechFix";
+
+} else {
     contactPage.classList.remove("active");
 }
-
-if (selectedPage === "contact") {
-    contactPage.classList.add("active");
-}
-
-// Contact Form Functionality - Python Backend
-
-const contactForm = document.getElementById("contactForm");
-
-if (contactForm) {
-    contactForm.addEventListener("submit", async function(event) {
-        event.preventDefault();
-
-        const inputs = contactForm.querySelectorAll("input");
-        const name = inputs[0].value.trim();
-        const email = inputs[1].value.trim();
-        const subject = inputs[2].value.trim();
-        const message = contactForm.querySelector("textarea").value.trim();
-
-        try {
-            const response = await fetch("https://Shafqat786.pythonanywhere.com/api/contact", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    name: name,
-                    email: email,
-                    subject: subject,
-                    message: message
-                })
-            });
-
-            const result = await response.json();
-
-            if (response.ok) {
-                alert(result.message);
-                contactForm.reset();
-            } else {
-                alert(result.message || "Something went wrong.");
-            }
-
-        } catch (error) {
-            alert("Backend se connection nahi ho saka. Please check karein ke Python server running hai.");
-            console.error("Error:", error);
-        }
-    });
-}
-
