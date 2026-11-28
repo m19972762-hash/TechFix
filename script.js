@@ -1063,3 +1063,48 @@ if (selectedPage === "contact") {
 } else {
     contactPage.classList.remove("active");
 }
+
+// Contact Form Functionality - Python Backend
+
+const contactForm = document.getElementById("contactForm");
+
+if (contactForm) {
+    contactForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const inputs = contactForm.querySelectorAll("input");
+        const name = inputs[0].value.trim();
+        const email = inputs[1].value.trim();
+        const subject = inputs[2].value.trim();
+        const message = contactForm.querySelector("textarea").value.trim();
+
+        try {
+            const response = await fetch("https://Shafqat786.pythonanywhere.com/api/contact", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    subject: subject,
+                    message: message
+                })
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                alert(result.message);
+                contactForm.reset();
+            } else {
+                alert(result.message || "Something went wrong.");
+            }
+
+        } catch (error) {
+            alert("Backend se connection nahi ho saka.");
+            console.error("Error:", error);
+        }
+    });
+}
+
