@@ -1042,33 +1042,50 @@ function showPage() {
 
 }
 
-showPage();
-const contactPage = document.getElementById("contactPage");
-
-if (contactPage) {
-    contactPage.classList.remove("active");
-}
-
-if (selectedPage === "contact") {
-    contactPage.classList.add("active");
-}
-// Contact Form Functionality
+// Contact Form Functionality - PythonAnywhere Backend
 
 const contactForm = document.getElementById("contactForm");
 
 if (contactForm) {
-    contactForm.addEventListener("submit", function(event) {
+    contactForm.addEventListener("submit", async function(event) {
         event.preventDefault();
 
-        const name = contactForm.querySelector('input[type="text"]').value;
-        const email = contactForm.querySelector('input[type="email"]').value;
+        const inputs = contactForm.querySelectorAll("input");
 
-        alert(
-            "Thank you, " + name + "!\n\n" +
-            "Your message has been received successfully.\n" +
-            "We will contact you at: " + email
-        );
+        const name = inputs[0].value.trim();
+        const email = inputs[1].value.trim();
+        const subject = inputs[2].value.trim();
+        const message = contactForm.querySelector("textarea").value.trim();
 
-        contactForm.reset();
+        try {
+            const response = await fetch(
+                "https://Shafqat786.pythonanywhere.com/api/contact",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        subject: subject,
+                        message: message
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (response.ok) {
+                alert(result.message);
+                contactForm.reset();
+            } else {
+                alert(result.message || "Something went wrong.");
+            }
+
+        } catch (error) {
+            alert("Backend se connection nahi ho saka. Please dobara try karein.");
+            console.error("Error:", error);
+        }
     });
 }
