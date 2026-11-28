@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFix - Computer Troubleshooting Guide</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container navbar">
+        <a href="index.html" class="logo">
+            <i class="fas fa-laptop-code"></i>
+            Tech<span>Fix</span>
+        </a>
+
+        
+<nav class="nav-links">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="index.html?category=hardware" class="nav-link">Hardware</a>
+    <a href="index.html?category=software" class="nav-link">Software</a>
+    <a href="index.html?category=network" class="nav-link">Network</a>
+    <a href="index.html?category=windows" class="nav-link">Windows</a>
+    <a href="index.html?page=about" class="nav-link">About</a>
+    <a href="index.html?page=faq" class="nav-link">FAQ</a>
+    <a href="index.html?page=contact" class="nav-link">Contact</a>
+</nav>
+
+        <button id="themeToggle" class="theme-btn" aria-label="Toggle dark mode">
+            <i class="fas fa-moon"></i>
+        </button>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</header>
+
+<main>
+    <section class="hero" id="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="hero-tag">
+                    <i class="fas fa-tools"></i> YOUR COMPUTER HELP CENTER
+                </span>
+
+                <h1>Computer Problems?<br>
+                    <span>We've Got Solutions.</span>
+                </h1>
+
+                <p>
+                    Find easy and practical solutions to common computer
+                    hardware, software, network and Windows problems.
+                </p>
+
+                <a href="#categories" class="primary-btn">
+                    Explore Categories <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="hero-icon">
+                <i class="fas fa-laptop-medical"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="container stats-grid">
+            <div class="stat">
+                <i class="fas fa-layer-group"></i>
+                <h2>4</h2>
+                <p>Categories</p>
+            </div>
+            <div class="stat">
+                <i class="fas fa-list-check"></i>
+                <h2>80</h2>
+                <p>Problems</p>
+            </div>
+            <div class="stat">
+                <i class="fas fa-lightbulb"></i>
+                <h2>400+</h2>
+                <p>Solution Steps</p>
+            </div>
+            <div class="stat">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>Easy</h2>
+                <p>Learning Guide</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories-section" id="categories">
+        <div class="container">
+            <div class="section-heading">
+                <span class="section-tag">EXPLORE OUR GUIDE</span>
+                <h2>Choose a Troubleshooting Category</h2>
+                <p>Select a category to explore its 20 common problems and solutions.</p>
+            </div>
+
+            <div class="category-grid">
+                <a href="index.html?category=hardware" class="category-card hardware">
+                    <div class="category-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3>Hardware</h3>
+                    <p>Physical computer components and device problems.</p>
+                    <span>20 Problems <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="index.html?category=software" class="category-card software">
+                    <div class="category-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Software</h3>
+                    <p>Applications, programs, errors and performance issues.</p>
+                    <span>20 Problems <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="index.html?category=network" class="category-card network">
+                    <div class="category-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h3>Network</h3>
+                    <p>Internet, Wi-Fi, router and connectivity problems.</p>
+                    <span>20 Problems <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="index.html?category=windows" class="category-card windows">
+                    <div class="category-icon">
+                        <i class="fab fa-windows"></i>
+                    </div>
+                    <h3>Windows</h3>
+                    <p>Windows errors, settings, updates and system issues.</p>
+                    <span>20 Problems <i class="fas fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="guide-section" id="guideSection">
+        <div class="container">
+            <div class="guide-top">
+                <div>
+                    <span class="section-tag">TROUBLESHOOTING LIBRARY</span>
+                    <h2 id="guideTitle">Hardware Problems & Solutions</h2>
+                    <p id="guideDescription">
+                        Select any problem to view its step-by-step solution.
+                    </p>
+                </div>
+
+                <a href="index.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> All Categories
+                </a>
+            </div>
+
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="search" id="searchInput"
+                       placeholder="Search a problem...">
+                <button id="clearSearch" aria-label="Clear search">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="results-info" id="resultsInfo"></div>
+            <div class="guide-list" id="guideList"></div>
+        </div>
+    </section>
+
+    <section class="about-section" id="about">
+        <div class="container about-content">
+            <div class="about-icon">
+                <i class="fas fa-headset"></i>
+            </div>
+            <div>
+                <span class="section-tag">ABOUT TECHFIX</span>
+                <h2>Technology Made Easier</h2>
+                <p>
+                    TechFix is an educational computer troubleshooting guide
+                    designed to help students and everyday users understand
+                    common computer problems and their possible solutions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+<!-- ABOUT PAGE -->
+
+<section class="extra-page" id="aboutPage">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-tag">ABOUT OUR PROJECT</span>
+            <h2>About TechFix</h2>
+            <p>Learn more about our computer troubleshooting guide.</p>
+        </div>
+
+        <div class="about-box">
+
+            <div class="about-icon">
+                <i class="fas fa-laptop-medical"></i>
+            </div>
+
+            <h2>Welcome to TechFix</h2>
+
+            <p>
+                TechFix is a computer troubleshooting guide designed
+                to help students, beginners and everyday computer users
+                understand common computer problems.
+            </p>
+
+            <p>
+                Our website provides simple and practical solutions
+                for hardware, software, network and Windows problems.
+                Each problem includes step-by-step instructions to
+                make troubleshooting easier.
+            </p>
+
+            <h3>Our Main Objectives</h3>
+
+            <div class="objective-grid">
+
+                <div class="objective-card">
+                    <i class="fas fa-book-open"></i>
+                    <h4>Easy Learning</h4>
+                    <p>Help users understand computer problems easily.</p>
+                </div>
+
+                <div class="objective-card">
+                    <i class="fas fa-tools"></i>
+                    <h4>Practical Solutions</h4>
+                    <p>Provide useful troubleshooting steps.</p>
+                </div>
+
+                <div class="objective-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h4>Student Friendly</h4>
+                    <p>Support students in learning computer maintenance.</p>
+                </div>
+
+                <div class="objective-card">
+                    <i class="fas fa-desktop"></i>
+                    <h4>Better Experience</h4>
+                    <p>Make computer troubleshooting simple and accessible.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FAQ PAGE -->
+
+<section class="extra-page" id="faqPage">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-tag">HELP CENTER</span>
+            <h2>Frequently Asked Questions</h2>
+            <p>Find answers to common questions about TechFix.</p>
+        </div>
+
+        <div class="faq-list">
+
+            <details class="faq-item">
+                <summary>What is TechFix?
+                    <i class="fas fa-chevron-down"></i>
+                </summary>
+                <p>
+                    TechFix is an educational computer troubleshooting
+                    website that provides solutions to common computer problems.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>How many categories are available?
+                    <i class="fas fa-chevron-down"></i>
+                </summary>
+                <p>
+                    There are four main categories: Hardware, Software,
+                    Network and Windows.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>How many problems are included?
+                    <i class="fas fa-chevron-down"></i>
+                </summary>
+                <p>
+                    The website includes 80 problems, with 20 problems
+                    in each category.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>How can I view a solution?
+                    <i class="fas fa-chevron-down"></i>
+                </summary>
+                <p>
+                    Click the arrow beside any problem. Its step-by-step
+                    solution will appear below it.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can I search for a specific problem?
+                    <i class="fas fa-chevron-down"></i>
+                </summary>
+                <p>
+                    Yes. Use the search box on the troubleshooting
+                    section to find a problem by its title or solution text.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Does TechFix support mobile devices?
+                    <i class="fas fa-chevron-down"></i>
+                </summary>
+                <p>
+                    Yes. The website uses responsive design and can
+                    be accessed on mobile phones, tablets and computers.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Is TechFix free to use?
+                    <i class="fas fa-chevron-down"></i>
+                </summary>
+                <p>
+                    Yes. All troubleshooting guides available on this
+                    educational project can be accessed without payment.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can I fix every computer problem myself?
+                    <i class="fas fa-chevron-down"></i>
+                </summary>
+                <p>
+                    Not always. Some hardware and advanced system problems
+                    require professional technical assistance.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Who can use this website?
+                    <i class="fas fa-chevron-down"></i>
+                </summary>
+                <p>
+                    Students, beginners, teachers and everyday computer
+                    users can use this guide for learning and reference.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>What is the main purpose of this project?
+                    <i class="fas fa-chevron-down"></i>
+                </summary>
+                <p>
+                    Its main purpose is to provide an easy-to-understand
+                    resource for identifying and troubleshooting common
+                    computer problems.
+                </p>
+            </details>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Contact Page -->
+<section id="contactPage" class="extra-page">
+
+    <h1>Contact Us</h1>
+    <p>Have a question or suggestion? Feel free to contact us.</p>
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+            <h2>Get In Touch</h2>
+            <p><strong>Project:</strong> TechFix</p>
+            <p><strong>Email:</strong> techfix@example.com</p>
+            <p><strong>Phone:</strong> +92 300 1234567</p>
+            <p><strong>Location:</strong> Pakistan</p>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+            <input type="text" placeholder="Your Name" required>
+
+            <input type="email" placeholder="Your Email" required>
+
+            <input type="text" placeholder="Subject" required>
+
+            <textarea placeholder="Write your Message..." rows="5" required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <div class="container footer-content">
+        <a href="index.html" class="logo footer-logo">
+            <i class="fas fa-laptop-code"></i> Tech<span>Fix</span>
+        </a>
+        <p>Computer Troubleshooting Guide | Educational Project</p>
+        <p class="copyright">
+            &copy; <span id="year"></span> TechFix. All Rights Reserved.
+        </p>
+    </div>
+</footer>
+
+<button id="backToTop" class="back-to-top" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
